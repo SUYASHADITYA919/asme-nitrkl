@@ -1,0 +1,6 @@
+{
+  "name": "ASME NIT Rourkela",
+  "description": "Official Student Section portal of ASME NIT Rourkela featuring Team BlueStreak, Team BluePrint, Team BlueBird, and an interactive 3D EHPVC timeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

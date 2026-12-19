@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --canvas: #0b0d11;
+  --surface: #12161d;
+  --surface-elevated: #181d26;
+  --border-subtle: rgba(230, 234, 240, 0.1);
+  --border-strong: rgba(230, 234, 240, 0.22);
+  --ink: #e6eaf0;
+  --ink-muted: #98a2b3;
+  --accent: #1d7be8;
+  --accent-hover: #368ef0;
+  --gold: #d99b26;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.balance-text {
+  text-wrap: balance;
+}
+
+/* Subtle engineering blueprint grid used sparingly on hero/loader */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(230, 234, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 234, 240, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Strict crisp scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0d11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27303f;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a475c;
+}
+
+/* Loader zoom-in reveal transition */
+@keyframes loaderAssemblyPulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
+.loader-item-enter {
+  animation: loaderItemIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes loaderItemIn {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* CRT monitor scanlines */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 224, 180, 0.045) 0px,
+    rgba(255, 224, 180, 0.045) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Smooth infinite sponsors marquee; pauses on hover */
+@keyframes sponsorMarquee {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.sponsor-marquee-track {
+  animation: sponsorMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .sponsor-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .loader-item-enter {
+    animation: none;
+  }
+  .sponsor-marquee-track {
+    animation: none;
+  }
+}
